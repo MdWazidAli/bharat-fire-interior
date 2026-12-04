@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  email     String?
+  division  String
+  service   String?
+  message   String?
+  details   String?
+  estimate  String?
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+}
+
+model PortfolioProject {
+  id          String   @id @default(cuid())
+  title       String
+  division    String
+  description String?
+  imageUrl    String
+  featured    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  location  String?
+  message   String
+  rating    Int      @default(5)
+  division  String?
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+}
